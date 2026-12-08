@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>La Barbería · Reserva tu corte online</title>
+  <meta name="description" content="Barbería. Corte, degradado y barba. Reserva tu cita online en 30 segundos." />
+  <meta name="theme-color" content="#0e0d0b" />
+  <meta property="og:title" content="La Barbería · Reserva tu corte online" />
+  <meta property="og:description" content="Corte, degradado y barba. Reserva en 30 segundos." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230e0d0b'/><text x='50' y='68' font-size='56' text-anchor='middle' fill='%23c9a46a' font-family='Georgia'>B</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="config.js"></script>
+</head>
+<body>
+  <a class="skip" href="#reservar">Saltar a reservar</a>
+
+  <header class="nav" id="nav">
+    <a href="#" class="brand" data-bind="nombre">La Barbería</a>
+    <nav class="nav-links" aria-label="Principal">
+      <a href="#servicios">Servicios</a>
+      <a href="#equipo">Equipo</a>
+      <a href="#resenas" data-hide-if-empty="resenas">Reseñas</a>
+      <a href="#visitanos">Dónde estamos</a>
+    </nav>
+    <a href="#reservar" class="btn btn-gold btn-sm">Reservar</a>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="hero-inner">
+        <p class="eyebrow reveal"><span class="dot"></span> <span id="estado-abierto">Consultando horario…</span></p>
+        <h1 class="reveal"><span data-bind="nombre">La Barbería</span></h1>
+        <p class="lead reveal" data-bind="eslogan">Cortes con oficio. Sin esperas.</p>
+        <div class="hero-cta reveal">
+          <a href="#reservar" class="btn btn-gold">Reservar cita</a>
+          <a href="#servicios" class="btn btn-ghost">Ver precios</a>
+        </div>
+        <ul class="hero-facts reveal">
+          <li id="fact-rating" hidden><strong id="rating-num">—</strong><span>en Google</span></li>
+          <li><strong>30 s</strong><span>para reservar</span></li>
+          <li><strong>0 €</strong><span>por reservar</span></li>
+        </ul>
+      </div>
+      <div class="scroll-hint" aria-hidden="true"><span></span></div>
+    </section>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>Corte</span><i>✦</i><span>Degradado</span><i>✦</i><span>Barba</span><i>✦</i><span>Navaja</span><i>✦</i><span>Toalla caliente</span><i>✦</i>
+        <span>Corte</span><i>✦</i><span>Degradado</span><i>✦</i><span>Barba</span><i>✦</i><span>Navaja</span><i>✦</i><span>Toalla caliente</span><i>✦</i>
+      </div>
+    </div>
+
+    <!-- SERVICIOS -->
+    <section id="servicios" class="section">
+      <div class="section-head reveal">
+        <p class="kicker">Servicios</p>
+        <h2>Precios claros. <em>Sin sorpresas.</em></h2>
+      </div>
+      <div class="services" id="services-list"></div>
+    </section>
+
+    <!-- EQUIPO -->
+    <section id="equipo" class="section section-alt">
+      <div class="section-head reveal">
+        <p class="kicker">Equipo</p>
+        <h2>Elige quién te corta.</h2>
+      </div>
+      <div class="team" id="team-list"></div>
+    </section>
+
+    <!-- RESERVAR -->
+    <section id="reservar" class="section">
+      <div class="section-head reveal">
+        <p class="kicker">Reserva online</p>
+        <h2>Tu hueco, en 4 pasos.</h2>
+      </div>
+
+      <div class="booking reveal" id="booking">
+        <ol class="steps" aria-label="Progreso de la reserva">
+          <li data-step="1" class="active">Servicio</li>
+          <li data-step="2">Barbero</li>
+          <li data-step="3">Día y hora</li>
+          <li data-step="4">Tus datos</li>
+        </ol>
+
+        <div class="panel active" data-panel="1">
+          <div class="choice-grid" id="b-services" role="radiogroup" aria-label="Servicio"></div>
+        </div>
+
+        <div class="panel" data-panel="2">
+          <div class="choice-grid" id="b-barbers" role="radiogroup" aria-label="Barbero"></div>
+        </div>
+
+        <div class="panel" data-panel="3">
+          <div class="days" id="b-days" role="radiogroup" aria-label="Día"></div>
+          <div class="slots" id="b-slots" role="radiogroup" aria-label="Hora"></div>
+        </div>
+
+        <div class="panel" data-panel="4">
+          <form id="b-form" class="form" novalidate>
+            <label>Nombre
+              <input name="nombre" autocomplete="name" required placeholder="Cómo te llamas" />
+            </label>
+            <label>Teléfono
+              <input name="tel" type="tel" inputmode="tel" autocomplete="tel" required placeholder="600 123 456" pattern="[0-9 +]{9,15}" />
+            </label>
+            <label class="full">Algo que debamos saber <span class="opt">(opcional)</span>
+              <input name="nota" placeholder="Ej: quiero un low fade con raya" maxlength="140" />
+            </label>
+            <label class="check full">
+              <input type="checkbox" name="rgpd" required />
+              <span>Acepto que usen mis datos solo para gestionar esta cita.</span>
+            </label>
+          </form>
+        </div>
+
+        <aside class="summary" id="b-summary" aria-live="polite"></aside>
+
+        <div class="booking-actions">
+          <button class="btn btn-ghost" id="b-back" type="button" hidden>Atrás</button>
+          <button class="btn btn-gold" id="b-next" type="button" disabled>Continuar</button>
+        </div>
+      </div>
+
+      <div class="booking-done" id="b-done" hidden>
+        <div class="booking-done-check" aria-hidden="true">✓</div>
+        <h3>¡Casi lo tienes!</h3>
+        <p>Se ha abierto WhatsApp con tu reserva. <strong>Dale a enviar</strong> y te confirmamos el hueco.</p>
+        <p class="booking-done-detail" id="b-done-detail"></p>
+        <div class="hero-cta">
+          <a class="btn btn-gold" id="b-wa-again" target="_blank" rel="noopener">Abrir WhatsApp otra vez</a>
+          <a class="btn btn-ghost" id="b-ics" download="cita-barberia.ics">Añadir al calendario</a>
+        </div>
+        <button class="link" id="b-restart" type="button">Hacer otra reserva</button>
+      </div>
+    </section>
+
+    <!-- RESEÑAS -->
+    <section id="resenas" class="section section-alt" hidden>
+      <div class="section-head reveal">
+        <p class="kicker">Reseñas de Google</p>
+        <h2>Lo dicen ellos, no nosotros.</h2>
+      </div>
+      <div class="reviews" id="reviews-list"></div>
+    </section>
+
+    <!-- VISÍTANOS -->
+    <section id="visitanos" class="section">
+      <div class="visit">
+        <div class="reveal">
+          <p class="kicker">Dónde estamos</p>
+          <h2>Pásate.</h2>
+          <p class="addr" data-bind="direccion">[verificar dato]</p>
+          <div class="hero-cta">
+            <a class="btn btn-gold" id="maps-link" target="_blank" rel="noopener">Cómo llegar</a>
+            <a class="btn btn-ghost" id="tel-link">Llamar</a>
+          </div>
+        </div>
+        <div class="hours reveal">
+          <h3>Horario</h3>
+          <dl id="hours-list"></dl>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© <span id="year"></span> <span data-bind="nombre">La Barbería</span></p>
+    <p><a id="ig-link" target="_blank" rel="noopener" hidden>Instagram</a></p>
+  </footer>
+
+  <a href="#reservar" class="fab" id="fab">Reservar cita</a>
+
+  <script src="app.js"></script>
+</body>
+</html>
