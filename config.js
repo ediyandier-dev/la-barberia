@@ -10,7 +10,7 @@ window.BARBERIA = {
   ciudad: "[verificar dato]",            // la ficha no indica ciudad
   direccion: "Calle Maravall, 31",
   mapsUrl: "https://maps.app.goo.gl/VqxHqGjTdiki2CXw5",
-  telefono: "+34 672 85 37 44",
+  telefono: "+34 966 54 39 43",
   whatsapp: "34672853744",               // [verificar dato] confirmar que este número tiene WhatsApp
   instagram: "",                         // [verificar dato] ej: "labarberia"
   valoracion: null,                      // [verificar dato] ej: 4.9
