@@ -8,7 +8,7 @@
   const DIAS = ["Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"];
   const DIAS_CORTO = ["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"];
   const MESES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
-  const eur = (n) => `${n.toLocaleString("es-ES")} €`;
+  const eur = (n) => (n == null ? "Consultar" : `${n.toLocaleString("es-ES")} €`);
   const toMin = (hhmm) => { const [h, m] = hhmm.split(":").map(Number); return h * 60 + m; };
   const fmt = (min) => `${String(Math.floor(min / 60)).padStart(2, "0")}:${String(min % 60).padStart(2, "0")}`;
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -213,7 +213,7 @@
     const msg = [
       `Hola, quiero reservar en ${C.nombre}:`,
       ``,
-      `✂️ ${state.service.nombre} (${state.service.min} min · ${eur(state.service.precio)})`,
+      `✂️ ${state.service.nombre} (${state.service.min} min${state.service.precio == null ? "" : " · " + eur(state.service.precio)})`,
       `💈 Barbero: ${state.barber.nombre}`,
       `📅 ${fechaLarga()} a las ${state.time}`,
       `👤 ${f.nombre.value.trim()} · ${f.tel.value.trim()}`,
