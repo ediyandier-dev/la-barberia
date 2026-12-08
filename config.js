@@ -11,7 +11,7 @@ window.BARBERIA = {
   direccion: "Calle Maravall, 31",
   mapsUrl: "https://maps.app.goo.gl/VqxHqGjTdiki2CXw5",
   telefono: "+34 966 54 39 43",
-  whatsapp: "34672853744",               // [verificar dato] confirmar que este número tiene WhatsApp
+  whatsapp: "34966543943",               // fijo con WhatsApp Business (confirmado por Edi)
   instagram: "",                         // [verificar dato] ej: "labarberia"
   valoracion: null,                      // [verificar dato] ej: 4.9
   numResenas: null,                      // [verificar dato] ej: 312
