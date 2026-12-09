@@ -222,12 +222,21 @@
       `¿Me confirmáis el hueco?`
     ].filter((l, i, a) => !(l === "" && a[i - 1] === "")).join("\n");
     const url = `https://wa.me/${C.whatsapp}?text=${encodeURIComponent(msg)}`;
-    window.open(url, "_blank", "noopener");
     $("#b-wa-again").href = url;
     $("#b-ics").href = icsUrl();
     $("#b-done-detail").textContent = `${state.service.nombre} · ${fechaLarga()} · ${state.time}`;
     $("#booking").hidden = true; $("#b-done").hidden = false;
     $("#b-done").scrollIntoView({ behavior: "smooth", block: "center" });
+    abrirWhatsApp(url);
+  }
+
+  // En móvil se navega directo (abre la app sin bloqueos de pop-ups ni de navegadores
+  // integrados tipo Instagram). En ordenador, pestaña nueva y, si se bloquea, misma pestaña.
+  function abrirWhatsApp(url) {
+    const movil = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) || navigator.maxTouchPoints > 1;
+    if (movil) { location.href = url; return; }
+    const w = window.open(url, "_blank");
+    if (w) w.opener = null; else location.href = url;
   }
 
   function icsUrl() {
