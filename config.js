@@ -27,13 +27,13 @@ window.BARBERIA = {
   },
 
   // Horario: 0 = domingo ... 6 = sábado. Tramos "HH:MM-HH:MM". Vacío = cerrado.
-  // Dado por Edi. Ojo: la ficha pública dice L-V 10:00-19:00 [verificar dato]
+  // Confirmado por Edi (11-12-2026): L-V 10:00-19:00 seguido, sábado 10:00-18:00.
   horario: {
-    1: ["10:00-14:00", "17:00-21:00"],
-    2: ["10:00-14:00", "17:00-21:00"],
-    3: ["10:00-14:00", "17:00-21:00"],
-    4: ["10:00-14:00", "17:00-21:00"],
-    5: ["10:00-14:00", "17:00-21:00"],
+    1: ["10:00-19:00"],
+    2: ["10:00-19:00"],
+    3: ["10:00-19:00"],
+    4: ["10:00-19:00"],
+    5: ["10:00-19:00"],
     6: ["10:00-18:00"],
     0: []
   },
@@ -49,7 +49,7 @@ window.BARBERIA = {
     { id: "nino",     nombre: "Corte niño",       desc: "Los peques también salen con un corte detallado.", precio: null, min: 30 }            // [verificar dato] precio
   ],
 
-  // Nombres sacados de una reseña pública ("Carlos y Jose") [verificar dato]
+  // Confirmados por Edi
   barberos: [
     { id: "cualquiera", nombre: "Sin preferencia", rol: "El primero libre", inicial: "★" },
     { id: "carlos", nombre: "Carlos", rol: "Barbero", inicial: "C" },
