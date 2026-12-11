@@ -137,7 +137,7 @@
   const fromIso = (s) => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); };
 
   /* ---------- Agenda real (Google Calendar) ---------- */
-  const API = C.reservasApi || "";
+  let API = C.reservasApi || "";   // si la agenda no responde, se pasa a modo WhatsApp
   const barberIds = C.barberos.filter((b) => b.id !== "cualquiera").map((b) => b.id);
   state.busy = null;
   function freeBarbers(s, e) {
@@ -220,7 +220,7 @@
         $("#b-days").innerHTML = ""; $("#b-slots").innerHTML = '<p class="slots-empty">Buscando huecos libres…</p>';
         loadBusy().then((ok) => {
           if (state.step !== 3) return;
-          if (!ok) { $("#b-slots").innerHTML = '<p class="slots-empty">No hemos podido cargar la agenda. Revisa tu conexión y vuelve a intentarlo, o llámanos.</p>'; return; }
+          if (!ok) { API = ""; state.busy = null; }
           if (state.date && !slotsFor(fromIso(state.date)).length) state.date = null;
           if (state.time && state.date && !slotsFor(fromIso(state.date)).includes(toMin(state.time))) state.time = null;
           renderDays(); update();
@@ -269,6 +269,7 @@
       }) });
       j = await r.json();
     } catch (err) { j = { ok: false, error: "red" }; }
+    if (!j.ok && j.error !== "ocupado" && j.error !== "datos" && j.error !== "fecha") { API = ""; update(); return confirmar(); }
     if (!j.ok) {
       const msg = j.error === "ocupado" ? "Ese hueco se acaba de ocupar. Elige otra hora." : "No se ha podido guardar la reserva. Inténtalo otra vez o llámanos.";
       update(); toast(msg);
