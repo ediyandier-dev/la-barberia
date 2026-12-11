@@ -1,129 +1,169 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" class="is-loading">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>La Barbería · Reserva tu corte online</title>
-  <meta name="description" content="Barbería. Corte y afeitado en Calle Maravall, 31. Reserva tu cita online en 30 segundos." />
-  <meta name="theme-color" content="#0e0d0b" />
-  <meta property="og:title" content="La Barbería · Reserva tu corte online" />
-  <meta property="og:description" content="Corte y afeitado en Calle Maravall, 31. Reserva en 30 segundos." />
+  <title>La Barbería · Benidorm · Corte y afeitado · Reserva online</title>
+  <meta name="description" content="Barbería en C/ Maravall, 31, Benidorm. Corte y afeitado sin prisa y con detalle. 4,9★ en Google. Reserva tu cita online en 30 segundos." />
+  <meta name="theme-color" content="#0c0b09" />
+  <meta property="og:title" content="La Barbería · Benidorm" />
+  <meta property="og:description" content="Corte y afeitado sin prisa y con detalle. Reserva en 30 segundos." />
   <meta property="og:type" content="website" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230e0d0b'/><text x='50' y='68' font-size='56' text-anchor='middle' fill='%23c9a46a' font-family='Georgia'>B</text></svg>" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230c0b09'/><text x='50' y='70' font-size='60' text-anchor='middle' fill='%23c9a46a' font-family='Georgia'>B</text></svg>" />
+  <link rel="preload" href="fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="vendor/lenis.css" />
   <link rel="stylesheet" href="styles.css" />
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"BarberShop","name":"La Barbería","telephone":"+34966543943",
+   "address":{"@type":"PostalAddress","streetAddress":"C/ Maravall, 31","postalCode":"03501","addressLocality":"Benidorm","addressRegion":"Alicante","addressCountry":"ES"},
+   "openingHours":["Mo-Fr 10:00-14:00","Mo-Fr 17:00-21:00","Sa 10:00-18:00"]}
+  </script>
   <script src="config.js"></script>
 </head>
 <body>
   <a class="skip" href="#reservar">Saltar a reservar</a>
 
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader-logo">
+      <span class="loader-line"><span>La</span></span>
+      <span class="loader-line"><span>Barbería<sup>◆</sup></span></span>
+    </div>
+    <div class="loader-meta"><span>Benidorm</span><span><span id="loader-count">0</span>%</span></div>
+    <div class="loader-bar"><span id="loader-bar"></span></div>
+  </div>
+
+  <div class="cursor" id="cursor" aria-hidden="true"><span class="cursor-label" id="cursor-label"></span></div>
+
   <header class="nav" id="nav">
-    <a href="#" class="brand" data-bind="nombre">La Barbería</a>
+    <a href="#top" class="brand" aria-label="La Barbería, inicio">La Barbería<sup>◆</sup></a>
     <nav class="nav-links" aria-label="Principal">
       <a href="#servicios">Servicios</a>
       <a href="#equipo">Equipo</a>
-      <a href="#resenas" data-hide-if-empty="resenas">Reseñas</a>
+      <a href="#resenas">Opiniones</a>
       <a href="#visitanos">Dónde estamos</a>
     </nav>
-    <a href="#reservar" class="btn btn-gold btn-sm">Reservar</a>
+    <a href="#reservar" class="btn btn-gold btn-sm magnetic nav-cta"><span>Reservar</span></a>
+    <button class="burger" id="burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
   </header>
 
-  <main>
-    <!-- HERO -->
-    <section class="hero">
-      <div class="hero-bg" aria-hidden="true"></div>
-      <div class="hero-inner">
-        <p class="eyebrow reveal"><span class="dot"></span> <span id="estado-abierto">Consultando horario…</span></p>
-        <h1 class="reveal"><span data-bind="nombre">La Barbería</span></h1>
-        <p class="lead reveal" data-bind="eslogan">Cortes con oficio. Sin esperas.</p>
-        <div class="hero-cta reveal">
-          <a href="#reservar" class="btn btn-gold">Reservar cita</a>
-          <a href="#servicios" class="btn btn-ghost">Ver precios</a>
-        </div>
-        <ul class="hero-facts reveal">
-          <li id="fact-rating" hidden><strong id="rating-num">—</strong><span>en Google</span></li>
-          <li><strong>30 s</strong><span>para reservar</span></li>
-          <li><strong>0 €</strong><span>por reservar</span></li>
-        </ul>
+  <div class="menu" id="menu" aria-hidden="true">
+    <nav aria-label="Menú móvil">
+      <a href="#servicios"><i>01</i>Servicios</a>
+      <a href="#equipo"><i>02</i>Equipo</a>
+      <a href="#resenas"><i>03</i>Opiniones</a>
+      <a href="#visitanos"><i>04</i>Dónde estamos</a>
+      <a href="#reservar" class="menu-cta"><i>→</i>Reservar cita</a>
+    </nav>
+    <div class="menu-foot">
+      <a class="js-tel" href="#">966 54 39 43</a>
+      <span>C/ Maravall, 31 · Benidorm</span>
+    </div>
+  </div>
+
+  <main id="top">
+    <section class="hero" id="hero">
+      <div class="hero-media" id="hero-media">
+        <div class="hero-art" aria-hidden="true"><div class="pole"></div><div class="glow"></div></div>
       </div>
-      <div class="scroll-hint" aria-hidden="true"><span></span></div>
+      <div class="hero-inner">
+        <p class="hero-top">
+          <span class="pill"><span class="dot"></span><span id="estado-abierto">Consultando horario…</span></span>
+          <span class="pill"><b>4,9</b> <span class="gold">★★★★★</span> Google</span>
+        </p>
+        <h1 class="hero-title" aria-label="La Barbería">
+          <span class="line" aria-hidden="true"><span class="word">La</span></span>
+          <span class="line" aria-hidden="true"><span class="word">Barbería</span></span>
+        </h1>
+        <div class="hero-bottom">
+          <p class="hero-sub">Corte y afeitado en Benidorm.<br>Sin prisa. Con detalle.</p>
+          <a href="#reservar" class="btn btn-gold btn-lg magnetic"><span>Reservar cita</span></a>
+        </div>
+      </div>
+      <div class="hero-scroll" aria-hidden="true"><span>Baja</span><i></i></div>
     </section>
 
     <div class="marquee" aria-hidden="true">
-      <div class="marquee-track">
-        <span>Corte</span><i>✦</i><span>Afeitado</span><i>✦</i><span>Navaja</span><i>✦</i><span>Toalla caliente</span><i>✦</i><span>Calle Maravall, 31</span><i>✦</i>
-        <span>Corte</span><i>✦</i><span>Afeitado</span><i>✦</i><span>Navaja</span><i>✦</i><span>Toalla caliente</span><i>✦</i><span>Calle Maravall, 31</span><i>✦</i>
-      </div>
+      <div class="marquee-row" data-dir="1"><div class="marquee-track">
+        <span>Corte</span><i>◆</i><span>Afeitado</span><i>◆</i><span>Navaja</span><i>◆</i><span>Toalla caliente</span><i>◆</i><span>Benidorm</span><i>◆</i>
+      </div></div>
+      <div class="marquee-row outline" data-dir="-1"><div class="marquee-track">
+        <span>Sin prisa</span><i>◆</i><span>Con detalle</span><i>◆</i><span>Sin prisa</span><i>◆</i><span>Con detalle</span><i>◆</i>
+      </div></div>
     </div>
 
-    <!-- SERVICIOS -->
-    <section id="servicios" class="section">
-      <div class="section-head reveal">
-        <p class="kicker">Servicios</p>
-        <h2>Corte y afeitado. <em>Bien hechos.</em></h2>
-      </div>
-      <div class="services" id="services-list"></div>
+    <section class="manifesto" id="manifesto">
+      <p class="kicker">La casa</p>
+      <p class="manifesto-text" id="manifesto-text">Aquí no hay cola ni prisas. Cada corte se hace con calma, mirando el detalle, como se ha hecho siempre. Entras, te sientas y sales como querías.</p>
     </section>
 
-    <!-- EQUIPO -->
-    <section id="equipo" class="section section-alt">
-      <div class="section-head reveal">
+    <section class="stats" aria-label="La Barbería en cifras">
+      <div class="stat"><b><span class="count" data-to="4.9" data-dec="1">4,9</span><em>★</em></b><span>Valoración en Google</span></div>
+      <div class="stat"><b><span class="count" data-to="2">2</span></b><span>Barberos en el sillón</span></div>
+      <div class="stat"><b><span class="count" data-to="6">6</span></b><span>Días abiertos a la semana</span></div>
+      <div class="stat"><b><span class="count" data-to="30">30</span><em>s</em></b><span>Lo que tardas en reservar</span></div>
+    </section>
+
+    <section class="services" id="servicios">
+      <div class="services-pin" id="services-pin">
+        <div class="services-head">
+          <p class="kicker">Servicios</p>
+          <h2>Lo que <em>hacemos.</em></h2>
+          <p class="services-hint">Toca uno para reservar</p>
+        </div>
+        <div class="services-track" id="services-list"></div>
+      </div>
+    </section>
+
+    <section class="gallery" id="galeria" hidden>
+      <div class="section-head"><p class="kicker">El local</p><h2>Pasa y <em>mira.</em></h2></div>
+      <div class="gallery-grid" id="gallery-grid"></div>
+    </section>
+
+    <section class="block" id="equipo">
+      <div class="section-head">
         <p class="kicker">Equipo</p>
-        <h2>Elige quién te corta.</h2>
+        <h2 class="split">Dos barberos.<br><em>Cero prisas.</em></h2>
       </div>
       <div class="team" id="team-list"></div>
     </section>
 
-    <!-- RESERVAR -->
-    <section id="reservar" class="section">
-      <div class="section-head reveal">
+    <section class="block block-alt" id="resenas">
+      <div class="section-head">
+        <p class="kicker">Opiniones reales de Google</p>
+        <h2 class="split">Lo dicen ellos,<br><em>no nosotros.</em></h2>
+      </div>
+      <div class="reviews" id="reviews-list"></div>
+    </section>
+
+    <section id="reservar" class="block">
+      <div class="section-head">
         <p class="kicker">Reserva online</p>
-        <h2>Tu hueco, en 4 pasos.</h2>
+        <h2 class="split">Tu hueco,<br><em>en 4 pasos.</em></h2>
       </div>
 
-      <div class="booking reveal" id="booking">
+      <div class="booking" id="booking">
         <ol class="steps" aria-label="Progreso de la reserva">
           <li data-step="1" class="active">Servicio</li>
           <li data-step="2">Barbero</li>
           <li data-step="3">Día y hora</li>
           <li data-step="4">Tus datos</li>
         </ol>
-
-        <div class="panel active" data-panel="1">
-          <div class="choice-grid" id="b-services" role="radiogroup" aria-label="Servicio"></div>
-        </div>
-
-        <div class="panel" data-panel="2">
-          <div class="choice-grid" id="b-barbers" role="radiogroup" aria-label="Barbero"></div>
-        </div>
-
+        <div class="panel active" data-panel="1"><div class="choice-grid" id="b-services" role="radiogroup" aria-label="Servicio"></div></div>
+        <div class="panel" data-panel="2"><div class="choice-grid" id="b-barbers" role="radiogroup" aria-label="Barbero"></div></div>
         <div class="panel" data-panel="3">
-          <div class="days" id="b-days" role="radiogroup" aria-label="Día"></div>
+          <div class="days" id="b-days" role="radiogroup" aria-label="Día" data-lenis-prevent></div>
           <div class="slots" id="b-slots" role="radiogroup" aria-label="Hora"></div>
         </div>
-
         <div class="panel" data-panel="4">
           <form id="b-form" class="form" novalidate>
-            <label>Nombre
-              <input name="nombre" autocomplete="name" required placeholder="Cómo te llamas" />
-            </label>
-            <label>Teléfono
-              <input name="tel" type="tel" inputmode="tel" autocomplete="tel" required placeholder="600 123 456" pattern="[0-9 +]{9,15}" />
-            </label>
-            <label class="full">Algo que debamos saber <span class="opt">(opcional)</span>
-              <input name="nota" placeholder="Ej: quiero un low fade con raya" maxlength="140" />
-            </label>
-            <label class="check full">
-              <input type="checkbox" name="rgpd" required />
-              <span>Acepto que usen mis datos solo para gestionar esta cita.</span>
-            </label>
+            <label>Nombre<input name="nombre" autocomplete="name" required placeholder="Cómo te llamas" /></label>
+            <label>Teléfono<input name="tel" type="tel" inputmode="tel" autocomplete="tel" required placeholder="600 123 456" pattern="[0-9 +]{9,15}" /></label>
+            <label class="full">Algo que debamos saber <span class="opt">(opcional)</span><input name="nota" placeholder="Ej: degradado bajo y barba arreglada" maxlength="140" /></label>
+            <label class="check full"><input type="checkbox" name="rgpd" required /><span>Acepto que usen mis datos solo para gestionar esta cita.</span></label>
           </form>
         </div>
-
         <aside class="summary" id="b-summary" aria-live="polite"></aside>
-
         <div class="booking-actions">
           <button class="btn btn-ghost" id="b-back" type="button" hidden>Atrás</button>
           <button class="btn btn-gold" id="b-next" type="button" disabled>Continuar</button>
@@ -135,50 +175,47 @@
         <h3>¡Casi lo tienes!</h3>
         <p>Se ha abierto WhatsApp con tu reserva. <strong>Dale a enviar</strong> y te confirmamos el hueco.</p>
         <p class="booking-done-detail" id="b-done-detail"></p>
-        <div class="hero-cta">
+        <div class="row-cta">
           <a class="btn btn-gold" id="b-wa-again" target="_blank" rel="noopener">Abrir WhatsApp otra vez</a>
-          <a class="btn btn-ghost" id="b-ics" download="cita-barberia.ics">Añadir al calendario</a>
+          <a class="btn btn-ghost" id="b-ics" download="cita-la-barberia.ics">Añadir al calendario</a>
         </div>
         <button class="link" id="b-restart" type="button">Hacer otra reserva</button>
       </div>
     </section>
 
-    <!-- RESEÑAS -->
-    <section id="resenas" class="section section-alt" hidden>
-      <div class="section-head reveal">
-        <p class="kicker">Reseñas de Google</p>
-        <h2>Lo dicen ellos, no nosotros.</h2>
-      </div>
-      <div class="reviews" id="reviews-list"></div>
-    </section>
-
-    <!-- VISÍTANOS -->
-    <section id="visitanos" class="section">
+    <section id="visitanos" class="block block-alt">
       <div class="visit">
-        <div class="reveal">
+        <div class="visit-info">
           <p class="kicker">Dónde estamos</p>
-          <h2>Pásate.</h2>
-          <p class="addr" data-bind="direccion">[verificar dato]</p>
-          <div class="hero-cta">
-            <a class="btn btn-gold" id="maps-link" target="_blank" rel="noopener">Cómo llegar</a>
-            <a class="btn btn-ghost" id="tel-link">Llamar</a>
+          <h2 class="split">Pásate<br><em>por aquí.</em></h2>
+          <address class="addr">C/ Maravall, 31<br>03501 Benidorm, Alicante</address>
+          <div class="row-cta">
+            <a class="btn btn-gold magnetic" id="maps-link" target="_blank" rel="noopener"><span>Cómo llegar</span></a>
+            <a class="btn btn-ghost magnetic js-tel" href="#"><span>Llamar</span></a>
           </div>
+          <div class="hours"><h3>Horario</h3><dl id="hours-list"></dl></div>
         </div>
-        <div class="hours reveal">
-          <h3>Horario</h3>
-          <dl id="hours-list"></dl>
+        <div class="map-wrap" data-cursor="Mapa">
+          <iframe id="map" title="Mapa: La Barbería, C/ Maravall 31, Benidorm" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
         </div>
       </div>
     </section>
   </main>
 
   <footer class="footer">
-    <p>© <span id="year"></span> <span data-bind="nombre">La Barbería</span></p>
-    <p><a id="ig-link" target="_blank" rel="noopener" hidden>Instagram</a></p>
+    <a href="#reservar" class="footer-big" data-cursor="Reservar">Reserva<br><em>tu cita →</em></a>
+    <div class="footer-row">
+      <p>© <span id="year"></span> La Barbería · Benidorm</p>
+      <p class="footer-links"><a class="js-tel" href="#">966 54 39 43</a><a id="fb-link" target="_blank" rel="noopener">Facebook</a><a id="ig-link" target="_blank" rel="noopener" hidden>Instagram</a></p>
+    </div>
   </footer>
 
   <a href="#reservar" class="fab" id="fab">Reservar cita</a>
 
+  <script src="vendor/gsap.min.js"></script>
+  <script src="vendor/ScrollTrigger.min.js"></script>
+  <script src="vendor/lenis.min.js"></script>
   <script src="app.js"></script>
+  <script src="fx.js"></script>
 </body>
 </html>

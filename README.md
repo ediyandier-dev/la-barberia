@@ -1,17 +1,17 @@
-# La Barbería · Web con reservas
+# La Barbería · Benidorm · Web con reservas
 
-Web estática (HTML + CSS + JS, sin dependencias) lista para GitHub Pages.
+Web estática (HTML + CSS + JS) para GitHub Pages. Sin dependencias externas: GSAP, ScrollTrigger, Lenis y las fuentes están en `vendor/` y `fonts/`.
 
 ## Cambiar datos
-Todo está en `config.js`: nombre, dirección, teléfono, WhatsApp, horario, servicios, precios, barberos y reseñas.
+Todo está en `config.js`: dirección, teléfono, WhatsApp, horario, servicios, precios, barberos, reseñas y fotos.
 Lo marcado `[verificar dato]` está pendiente de confirmar.
 
-## Cómo funcionan las reservas
-1. El cliente elige servicio → barbero → día y hora → deja nombre y teléfono.
-2. Se abre WhatsApp con la reserva escrita, dirigida al número del negocio.
-3. El cliente puede añadir la cita a su calendario (.ics con aviso 2 h antes).
+## Fotos
+Sube las fotos reales a `fotos/` y ponlas en `config.js` → `fotos.portada` y `fotos.galeria`. La galería solo aparece si hay fotos.
 
-Los huecos salen del horario de `config.js` (cada 15 min, mínimo 2 h de antelación, 21 días vista).
+## Reservas
+Servicio → barbero → día y hora → datos. Se abre WhatsApp con la reserva escrita al número del negocio, y se puede añadir al calendario (.ics).
 
-## Publicar en GitHub Pages
-Settings → Pages → Source: "Deploy from a branch" → Branch `main` / `(root)` → Save.
+## Archivos
+- `app.js`: datos y sistema de reservas.
+- `fx.js`: animaciones (carga, scroll, cursor, botones magnéticos, 3D). Si falla, la web sigue funcionando.

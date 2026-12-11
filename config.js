@@ -1,22 +1,33 @@
 /* =========================================================
    CONFIGURACIÓN DEL NEGOCIO
    Edita SOLO este archivo para cambiar datos, precios,
-   barberos y horarios. Todo lo marcado [verificar dato]
+   barberos, fotos y horarios. Lo marcado [verificar dato]
    está pendiente de confirmar con la barbería.
    ========================================================= */
 window.BARBERIA = {
   nombre: "La Barbería",
-  eslogan: "Cortes con oficio. Sin esperas.",
-  ciudad: "[verificar dato]",            // la ficha no indica ciudad
-  direccion: "Calle Maravall, 31",
+  ciudad: "Benidorm",
+  direccion: "C/ Maravall, 31",
+  cp: "03501",
+  provincia: "Alicante",
   mapsUrl: "https://maps.app.goo.gl/VqxHqGjTdiki2CXw5",
+  mapsEmbed: "https://www.google.com/maps?q=C%2F%20Maravall%2031%2C%2003501%20Benidorm&output=embed",
   telefono: "+34 966 54 39 43",
   whatsapp: "34966543943",               // fijo con WhatsApp Business (confirmado por Edi)
   instagram: "",                         // [verificar dato] ej: "labarberia"
-  valoracion: null,                      // [verificar dato] ej: 4.9
-  numResenas: null,                      // [verificar dato] ej: 312
+  facebook: "https://www.facebook.com/p/La-Barberia-De-Benidorm-100047033749049/",
+  valoracion: 4.9,                       // Google, según ficha pública (oct 2026)
+  numResenas: null,                      // [verificar dato]
+
+  // FOTOS REALES: súbelas a la carpeta /fotos y pon aquí el nombre.
+  // Mientras estén vacías, la web usa un fondo gráfico propio (no fotos inventadas).
+  fotos: {
+    portada: "",           // ej: "fotos/portada.jpg" (horizontal, 2000 px)
+    galeria: []            // ej: ["fotos/1.jpg", "fotos/2.jpg", "fotos/3.jpg"]
+  },
 
   // Horario: 0 = domingo ... 6 = sábado. Tramos "HH:MM-HH:MM". Vacío = cerrado.
+  // Dado por Edi. Ojo: la ficha pública dice L-V 10:00-19:00 [verificar dato]
   horario: {
     1: ["10:00-14:00", "17:00-21:00"],
     2: ["10:00-14:00", "17:00-21:00"],
@@ -30,19 +41,27 @@ window.BARBERIA = {
   antelacionMinHoras: 2,   // no se puede reservar con menos antelación
   diasVista: 21,           // cuántos días hacia delante se puede reservar
 
-  servicios: [             // precio: null = se muestra "Consultar" hasta tener el dato
-    { id: "corte",    nombre: "Corte",            desc: "Corte a tijera o máquina y peinado.", precio: null, min: 30 },   // [verificar dato] precio y duración
-    { id: "afeitado", nombre: "Afeitado",         desc: "Afeitado a navaja con toalla caliente.", precio: null, min: 30 }, // [verificar dato] precio y duración
-    { id: "combo",    nombre: "Corte + afeitado", desc: "El completo. Sales nuevo.", precio: null, min: 60, destacado: true } // [verificar dato] ¿existe como pack?
+  // precio: null = se muestra "Consultar" hasta tener el dato
+  servicios: [
+    { id: "corte",    nombre: "Corte",            desc: "Tijera o máquina, sin prisa y con atención a cada detalle.", precio: null, min: 30 },   // [verificar dato] precio y duración
+    { id: "afeitado", nombre: "Afeitado",         desc: "Navaja, toalla caliente y acabado limpio.", precio: null, min: 30 },                  // [verificar dato] precio y duración
+    { id: "combo",    nombre: "Corte + afeitado", desc: "El completo. Entras de una forma y sales de otra.", precio: null, min: 60, destacado: true }, // [verificar dato] ¿existe como pack?
+    { id: "nino",     nombre: "Corte niño",       desc: "Los peques también salen con un corte detallado.", precio: null, min: 30 }            // [verificar dato] precio
   ],
 
-  barberos: [              // [verificar dato] nombres provisionales
+  // Nombres sacados de una reseña pública ("Carlos y Jose") [verificar dato]
+  barberos: [
     { id: "cualquiera", nombre: "Sin preferencia", rol: "El primero libre", inicial: "★" },
-    { id: "barbero1", nombre: "Barbero 1", rol: "Corte y afeitado", inicial: "B1" },
-    { id: "barbero2", nombre: "Barbero 2", rol: "Corte y afeitado", inicial: "B2" }
+    { id: "carlos", nombre: "Carlos", rol: "Barbero", inicial: "C" },
+    { id: "jose",   nombre: "José",   rol: "Barbero", inicial: "J" }
   ],
 
-  resenas: [               // Pon aquí reseñas REALES copiadas de Google. Vacío = no se muestra la sección.
-    // { autor: "Nombre", texto: "Texto literal de la reseña", estrellas: 5 }
+  // Reseñas públicas de Google (texto literal). Autor no visible en la fuente.
+  resenas: [
+    { autor: "Cliente en Google", texto: "Carlos y Jose son excelentes profesionales, realizan un trabajo meticuloso, sin prisa.", estrellas: 5 },
+    { autor: "Cliente en Google", texto: "El corte se realiza sin prisas, con atención a los detalles, y el resultado fue excelente.", estrellas: 5 },
+    { autor: "Cliente en Google", texto: "Nunca habíamos tenido un corte tan detallado para niños como este.", estrellas: 5 },
+    { autor: "Cliente en Google", texto: "Muy buen servicio, dos chicos cubanos muy profesionales.", estrellas: 5 },
+    { autor: "Google review", texto: "Very happy with my haircut. The barber was professional, friendly and paid attention to detail.", estrellas: 5 }
   ]
 };

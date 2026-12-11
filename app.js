@@ -13,17 +13,28 @@
   const fmt = (min) => `${String(Math.floor(min / 60)).padStart(2, "0")}:${String(min % 60).padStart(2, "0")}`;
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
+  const scrollToEl = (el, opts = {}) => {
+    if (window.__lenis) window.__lenis.scrollTo(el, { offset: opts.offset ?? -80, duration: 1.2 });
+    else el.scrollIntoView({ behavior: "smooth", block: opts.block || "start" });
+  };
+  window.__scrollToEl = scrollToEl;
+
   /* ---------- Datos básicos ---------- */
-  $$("[data-bind]").forEach((el) => { const v = C[el.dataset.bind]; if (v) el.textContent = v; });
-  document.title = `${C.nombre} · Reserva tu corte online`;
+  const tel = `tel:${C.telefono.replace(/\s/g, "")}`;
+  $$(".js-tel").forEach((a) => (a.href = tel));
   $("#year").textContent = new Date().getFullYear();
   $("#maps-link").href = C.mapsUrl;
-  $("#tel-link").href = `tel:${C.telefono.replace(/\s/g, "")}`;
+  $("#map").src = C.mapsEmbed;
+  if (C.facebook) $("#fb-link").href = C.facebook; else $("#fb-link").hidden = true;
   if (C.instagram) { const ig = $("#ig-link"); ig.href = `https://instagram.com/${C.instagram}`; ig.hidden = false; }
-  if (C.valoracion) {
-    $("#fact-rating").hidden = false;
-    $("#rating-num").textContent = `${String(C.valoracion).replace(".", ",")}★`;
-    if (C.numResenas) $("#fact-rating span").textContent = `${C.numResenas} reseñas en Google`;
+  if (C.fotos && C.fotos.portada) {
+    const img = new Image(); img.src = C.fotos.portada; img.alt = ""; img.className = "hero-photo";
+    $("#hero-media").prepend(img); $("#hero-media").classList.add("has-photo");
+  }
+  if (C.fotos && C.fotos.galeria && C.fotos.galeria.length) {
+    $("#galeria").hidden = false;
+    $("#gallery-grid").innerHTML = C.fotos.galeria.map((src, i) =>
+      `<figure class="g-item g-${i % 5}"><div class="g-reveal"><img src="${esc(src)}" alt="La Barbería, foto ${i + 1}" loading="lazy"></div></figure>`).join("");
   }
 
   /* ---------- Abierto / cerrado ---------- */
@@ -33,40 +44,42 @@
     const tramos = C.horario[now.getDay()] || [];
     const abierto = tramos.find((t) => { const [a, b] = t.split("-").map(toMin); return m >= a && m < b; });
     const txt = $("#estado-abierto");
-    if (abierto) { $(".eyebrow .dot").classList.add("open"); txt.textContent = `Abierto ahora · hasta las ${abierto.split("-")[1]}`; return; }
-    // Buscar próxima apertura
+    if (abierto) { $(".hero-top .dot").classList.add("open"); txt.textContent = `Abierto · hasta las ${abierto.split("-")[1]}`; return; }
     for (let i = 0; i < 8; i++) {
       const d = new Date(now); d.setDate(now.getDate() + i);
-      const next = (C.horario[d.getDay()] || []).map((t) => t.split("-")[0]).find((a) => i > 0 || toMin(a) > m);
-      if (next) { txt.textContent = `Cerrado · abre ${i === 0 ? "hoy" : i === 1 ? "mañana" : DIAS[d.getDay()].toLowerCase()} a las ${next}`; return; }
+      const nx = (C.horario[d.getDay()] || []).map((t) => t.split("-")[0]).find((a) => i > 0 || toMin(a) > m);
+      if (nx) { txt.textContent = `Cerrado · abre ${i === 0 ? "hoy" : i === 1 ? "mañana" : DIAS[d.getDay()].toLowerCase()} a las ${nx}`; return; }
     }
     txt.textContent = "Reserva online 24/7";
   })();
 
   /* ---------- Servicios ---------- */
-  $("#services-list").innerHTML = C.servicios.map((s) => `
-    <article class="service reveal ${s.destacado ? "has-badge" : ""}" data-service="${s.id}" tabindex="0" role="button" aria-label="Reservar ${esc(s.nombre)}">
-      ${s.destacado ? '<span class="badge">El más pedido</span>' : ""}
-      <h3>${esc(s.nombre)}</h3><span class="price">${eur(s.precio)}</span>
-      <p>${esc(s.desc)}</p>
-      <div class="meta"><span>${s.min} min</span><span class="go">Reservar →</span></div>
+  $("#services-list").innerHTML = C.servicios.map((s, i) => `
+    <article class="service tilt" data-service="${s.id}" data-cursor="Reservar" tabindex="0" role="button" aria-label="Reservar ${esc(s.nombre)}">
+      <div class="service-in">
+        <span class="service-num">0${i + 1}</span>
+        ${s.destacado ? '<span class="badge">El más pedido</span>' : ""}
+        <h3>${esc(s.nombre)}</h3>
+        <p>${esc(s.desc)}</p>
+        <div class="service-foot"><span class="price">${eur(s.precio)}</span><span>${s.min} min</span></div>
+        <span class="service-go">Reservar →</span>
+      </div>
     </article>`).join("");
 
   /* ---------- Equipo ---------- */
-  $("#team-list").innerHTML = C.barberos.filter((b) => b.id !== "cualquiera").map((b) => `
-    <article class="barber reveal">
-      ${b.foto ? `<img class="avatar" src="${esc(b.foto)}" alt="${esc(b.nombre)}" loading="lazy">` : `<div class="avatar">${esc(b.inicial || b.nombre[0])}</div>`}
-      <h3>${esc(b.nombre)}</h3><p>${esc(b.rol || "")}</p>
+  $("#team-list").innerHTML = C.barberos.filter((b) => b.id !== "cualquiera").map((b, i) => `
+    <article class="barber tilt">
+      <div class="barber-media">${b.foto ? `<img src="${esc(b.foto)}" alt="${esc(b.nombre)}" loading="lazy">` : `<span class="barber-initial">${esc(b.inicial || b.nombre[0])}</span>`}</div>
+      <div class="barber-info"><span class="service-num">0${i + 1}</span><h3>${esc(b.nombre)}</h3><p>${esc(b.rol || "")}</p></div>
     </article>`).join("");
 
   /* ---------- Reseñas (solo reales) ---------- */
   if (C.resenas && C.resenas.length) {
-    $("#resenas").hidden = false;
     $("#reviews-list").innerHTML = C.resenas.map((r) => `
-      <figure class="review reveal"><div class="stars">${"★".repeat(r.estrellas || 5)}</div>
-      <blockquote>“${esc(r.texto)}”</blockquote><cite>— ${esc(r.autor)}</cite></figure>`).join("");
+      <figure class="review tilt"><div class="stars" aria-label="${r.estrellas || 5} estrellas">${"★".repeat(r.estrellas || 5)}</div>
+      <blockquote>“${esc(r.texto)}”</blockquote><figcaption>${esc(r.autor)}</figcaption></figure>`).join("");
   } else {
-    $$('[data-hide-if-empty="resenas"]').forEach((el) => (el.hidden = true));
+    $("#resenas").hidden = true;
   }
 
   /* ---------- Horario ---------- */
@@ -155,7 +168,7 @@
   $("#b-slots").addEventListener("click", (e) => {
     const b = e.target.closest(".slot"); if (!b) return;
     selectIn(e.currentTarget, b); state.time = b.dataset.v; update();
-    if (window.matchMedia("(max-width: 860px)").matches) next.scrollIntoView({ behavior: "smooth", block: "center" });
+    if (window.matchMedia("(max-width: 860px)").matches) scrollToEl(next, { offset: -innerHeight / 2 });
   });
 
   // Formulario
@@ -226,7 +239,8 @@
     $("#b-ics").href = icsUrl();
     $("#b-done-detail").textContent = `${state.service.nombre} · ${fechaLarga()} · ${state.time}`;
     $("#booking").hidden = true; $("#b-done").hidden = false;
-    $("#b-done").scrollIntoView({ behavior: "smooth", block: "center" });
+    if (window.ScrollTrigger) ScrollTrigger.refresh();
+    scrollToEl($("#reservar"));
     abrirWhatsApp(url);
   }
 
@@ -257,6 +271,7 @@
     Object.assign(state, { service: null, barber: null, date: null, time: null });
     form.reset(); $$('[role="radio"]').forEach((b) => b.setAttribute("aria-checked", "false"));
     $("#b-done").hidden = true; $("#booking").hidden = false; go(1);
+    if (window.ScrollTrigger) ScrollTrigger.refresh();
   });
 
   // Clic en un servicio de la carta → preselecciona y baja a reservar
@@ -268,27 +283,9 @@
     selectIn($("#b-services"), btn);
     state.service = C.servicios.find((s) => s.id === card.dataset.service);
     go(2);
-    $("#reservar").scrollIntoView({ behavior: "smooth" });
+    scrollToEl($("#booking"), { offset: -100 });
   }
 
   update();
 
-  /* ---------- Interacciones ---------- */
-  const nav = $("#nav"), fab = $("#fab"), reservar = $("#reservar");
-  let ticking = false;
-  addEventListener("scroll", () => {
-    if (ticking) return; ticking = true;
-    requestAnimationFrame(() => {
-      nav.classList.toggle("scrolled", scrollY > 20);
-      const r = reservar.getBoundingClientRect();
-      const inBooking = r.top < innerHeight && r.bottom > 0;
-      fab.classList.toggle("show", scrollY > innerHeight * .6 && !inBooking);
-      ticking = false;
-    });
-  }, { passive: true });
-
-  const io = new IntersectionObserver((entries) => entries.forEach((en) => {
-    if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
-  }), { threshold: .12, rootMargin: "0px 0px -40px 0px" });
-  $$(".reveal").forEach((el, i) => { el.style.transitionDelay = `${(i % 6) * 60}ms`; io.observe(el); });
 })();
