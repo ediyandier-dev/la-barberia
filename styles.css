@@ -321,3 +321,9 @@ h2 em { color: var(--muted); font-style: italic; font-weight: 400; }
   .manifesto-text .w { opacity: 1; }
   .g-reveal { clip-path: none; } .g-reveal img { transform: none; }
 }
+
+/* ---------- Avisos ---------- */
+.hp { position: absolute !important; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.u { color: var(--gold-2); text-decoration: underline; }
+.toast { position: fixed; left: 50%; bottom: 90px; z-index: 250; transform: translate(-50%, 30px); opacity: 0; pointer-events: none; background: #2a1d1b; border: 1px solid #e57373; color: var(--text); padding: 14px 20px; border-radius: 14px; max-width: min(92vw, 460px); font-size: 15px; transition: opacity .3s, transform .4s var(--ease); }
+.toast.show { opacity: 1; transform: translate(-50%, 0); }

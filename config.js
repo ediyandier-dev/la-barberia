@@ -37,6 +37,10 @@ window.BARBERIA = {
     6: ["10:00-18:00"],
     0: []
   },
+  // AGENDA REAL: pega aquí la URL de la aplicación web de Google Apps Script (reservas/Code.gs).
+  // Vacío = las reservas van por WhatsApp sin bloquear huecos.
+  reservasApi: "",
+
   intervaloMin: 15,        // cada cuántos minutos se ofrece un hueco
   antelacionMinHoras: 2,   // no se puede reservar con menos antelación
   diasVista: 21,           // cuántos días hacia delante se puede reservar

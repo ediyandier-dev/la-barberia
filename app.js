@@ -136,6 +136,32 @@
   const isoDate = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
   const fromIso = (s) => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); };
 
+  /* ---------- Agenda real (Google Calendar) ---------- */
+  const API = C.reservasApi || "";
+  const barberIds = C.barberos.filter((b) => b.id !== "cualquiera").map((b) => b.id);
+  state.busy = null;
+  function freeBarbers(s, e) {
+    if (!API || !state.busy) return barberIds;
+    const ov = state.busy.filter((x) => x.s < e && x.e > s);
+    return barberIds.filter((id) => !ov.some((x) => x.b === id || x.b === null));
+  }
+  function isFree(s, e) {
+    const libres = freeBarbers(s, e);
+    if (!state.barber || state.barber.id === "cualquiera") return libres.length > 0;
+    return libres.includes(state.barber.id);
+  }
+  async function loadBusy() {
+    if (!API) return true;
+    const from = new Date(); from.setHours(0, 0, 0, 0);
+    const to = new Date(from.getTime() + (C.diasVista + 1) * 864e5);
+    try {
+      const r = await fetch(`${API}?action=busy&from=${from.getTime()}&to=${to.getTime()}&barbers=${barberIds.join(",")}`);
+      const j = await r.json();
+      if (!j.ok) throw new Error(j.error);
+      state.busy = j.events; return true;
+    } catch (err) { state.busy = null; return false; }
+  }
+
   function slotsFor(date) {
     const dur = state.service ? state.service.min : 30;
     const limit = Date.now() + C.antelacionMinHoras * 3600e3;
@@ -144,7 +170,7 @@
       const [a, b] = t.split("-").map(toMin);
       for (let m = a; m + dur <= b; m += C.intervaloMin) {
         const dt = new Date(date); dt.setHours(0, m, 0, 0);
-        if (dt.getTime() >= limit) res.push(m);
+        if (dt.getTime() >= limit && isFree(dt.getTime(), dt.getTime() + dur * 60e3)) res.push(m);
       }
     });
     return res;
@@ -189,7 +215,18 @@
     state.step = n;
     steps.forEach((li) => { const s = +li.dataset.step; li.classList.toggle("active", s === n); li.classList.toggle("done", s < n); });
     panels.forEach((p) => p.classList.toggle("active", +p.dataset.panel === n));
-    if (n === 3) renderDays();
+    if (n === 3) {
+      if (API) {
+        $("#b-days").innerHTML = ""; $("#b-slots").innerHTML = '<p class="slots-empty">Buscando huecos libres…</p>';
+        loadBusy().then((ok) => {
+          if (state.step !== 3) return;
+          if (!ok) { $("#b-slots").innerHTML = '<p class="slots-empty">No hemos podido cargar la agenda. Revisa tu conexión y vuelve a intentarlo, o llámanos.</p>'; return; }
+          if (state.date && !slotsFor(fromIso(state.date)).length) state.date = null;
+          if (state.time && state.date && !slotsFor(fromIso(state.date)).includes(toMin(state.time))) state.time = null;
+          renderDays(); update();
+        });
+      } else renderDays();
+    }
     if (n === 4) setTimeout(() => form.elements.nombre.focus({ preventScroll: true }), 300);
     update();
   }
@@ -202,7 +239,7 @@
   function update() {
     back.hidden = state.step === 1;
     next.disabled = !canNext();
-    next.textContent = state.step === 4 ? "Confirmar por WhatsApp" : "Continuar";
+    next.textContent = state.step === 4 ? (API ? "Confirmar reserva" : "Confirmar por WhatsApp") : "Continuar";
     const s = state.service;
     $("#b-summary").innerHTML = `<h4>Tu cita</h4><dl>
       <div><dt>Servicio</dt><dd>${s ? `${esc(s.nombre)} · ${s.min} min` : "—"}</dd></div>
@@ -215,10 +252,47 @@
   next.addEventListener("click", () => {
     if (state.step === 4) {
       if (!formValid()) { $$("input[required]", form).forEach((i) => { if (!i.checkValidity() || (i.type === "checkbox" && !i.checked)) i.classList.add("invalid"); }); return; }
-      return confirmar();
+      return API ? reservarReal() : confirmar();
     }
     if (canNext()) go(state.step + 1);
   });
+
+  async function reservarReal() {
+    const f = form.elements;
+    const d = fromIso(state.date); const [h, m] = state.time.split(":").map(Number); d.setHours(h, m, 0, 0);
+    next.disabled = true; next.textContent = "Reservando…";
+    let j = null;
+    try {
+      const r = await fetch(API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({
+        start: d.getTime(), min: state.service.min, servicio: state.service.nombre, barber: state.barber.id, barbers: barberIds,
+        nombre: f.nombre.value.trim(), tel: f.tel.value.trim(), nota: f.nota.value.trim(), web: f.web ? f.web.value : ""
+      }) });
+      j = await r.json();
+    } catch (err) { j = { ok: false, error: "red" }; }
+    if (!j.ok) {
+      const msg = j.error === "ocupado" ? "Ese hueco se acaba de ocupar. Elige otra hora." : "No se ha podido guardar la reserva. Inténtalo otra vez o llámanos.";
+      update(); toast(msg);
+      if (j.error === "ocupado") { state.time = null; go(3); }
+      return;
+    }
+    const asignado = C.barberos.find((b) => b.id === j.barber) || state.barber;
+    state.barber = asignado;
+    $("#b-done-title").textContent = "¡Reserva confirmada!";
+    $("#b-done-text").innerHTML = `Te esperamos. Si no puedes venir, avísanos al <a class="u" href="tel:${C.telefono.replace(/\s/g, "")}">${C.telefono}</a>.`;
+    $("#b-done-detail").textContent = `${state.service.nombre} con ${asignado.nombre} · ${fechaLarga()} · ${state.time}`;
+    $("#b-wa-again").hidden = true;
+    $("#b-ics").href = icsUrl();
+    $("#booking").hidden = true; $("#b-done").hidden = false;
+    if (window.ScrollTrigger) ScrollTrigger.refresh();
+    scrollToEl($("#reservar"));
+  }
+
+  function toast(msg) {
+    let t = $("#toast");
+    if (!t) { t = document.createElement("div"); t.id = "toast"; t.className = "toast"; t.setAttribute("role", "alert"); document.body.appendChild(t); }
+    t.textContent = msg; t.classList.add("show");
+    clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("show"), 5000);
+  }
 
   function confirmar() {
     const f = form.elements;
@@ -270,7 +344,7 @@
   $("#b-restart").addEventListener("click", () => {
     Object.assign(state, { service: null, barber: null, date: null, time: null });
     form.reset(); $$('[role="radio"]').forEach((b) => b.setAttribute("aria-checked", "false"));
-    $("#b-done").hidden = true; $("#booking").hidden = false; go(1);
+    $("#b-done").hidden = true; $("#booking").hidden = false; $("#b-wa-again").hidden = false; go(1);
     if (window.ScrollTrigger) ScrollTrigger.refresh();
   });
 

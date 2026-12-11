@@ -160,6 +160,7 @@
             <label>Nombre<input name="nombre" autocomplete="name" required placeholder="Cómo te llamas" /></label>
             <label>Teléfono<input name="tel" type="tel" inputmode="tel" autocomplete="tel" required placeholder="600 123 456" pattern="[0-9 +]{9,15}" /></label>
             <label class="full">Algo que debamos saber <span class="opt">(opcional)</span><input name="nota" placeholder="Ej: degradado bajo y barba arreglada" maxlength="140" /></label>
+            <label class="hp" aria-hidden="true">Web<input name="web" tabindex="-1" autocomplete="off" /></label>
             <label class="check full"><input type="checkbox" name="rgpd" required /><span>Acepto que usen mis datos solo para gestionar esta cita.</span></label>
           </form>
         </div>
@@ -172,8 +173,8 @@
 
       <div class="booking-done" id="b-done" hidden>
         <div class="booking-done-check" aria-hidden="true">✓</div>
-        <h3>¡Casi lo tienes!</h3>
-        <p>Se ha abierto WhatsApp con tu reserva. <strong>Dale a enviar</strong> y te confirmamos el hueco.</p>
+        <h3 id="b-done-title">¡Casi lo tienes!</h3>
+        <p id="b-done-text">Se ha abierto WhatsApp con tu reserva. <strong>Dale a enviar</strong> y te confirmamos el hueco.</p>
         <p class="booking-done-detail" id="b-done-detail"></p>
         <div class="row-cta">
           <a class="btn btn-gold" id="b-wa-again" target="_blank" rel="noopener">Abrir WhatsApp otra vez</a>
